@@ -1,0 +1,173 @@
+#include <iostream>
+#include <vector>
+#include <iomanip>
+using namespace std;
+
+class Student {
+private:
+    int id;
+    string name;
+    int age;
+    float marks;
+
+public:
+    // Default Constructor
+    Student() {
+        id = 0;
+        name = "";
+        age = 0;
+        marks = 0.0;
+    }
+
+    // Parameterized Constructor
+    Student(int sid, string sname, int sage, float smarks) {
+        id = sid;
+        name = sname;
+        age = sage;
+        marks = smarks;
+    }
+
+    // Set Student Data
+    void setData(int sid, string sname, int sage, float smarks) {
+        id = sid;
+        name = sname;
+        age = sage;
+        marks = smarks;
+    }
+
+    // Display Student Data
+    void displayData() const {
+        cout << left << setw(10) << id
+             << setw(20) << name
+             << setw(10) << age
+             << setw(10) << marks
+             << setw(10) << getGrade() << endl;
+    }
+
+    // Get ID
+    int getId() const {
+        return id;
+    }
+
+    // Calculate Grade
+    string getGrade() const {
+        if (marks >= 90) return "A+";
+        else if (marks >= 80) return "A";
+        else if (marks >= 70) return "B";
+        else if (marks >= 60) return "C";
+        else if (marks >= 50) return "D";
+        else return "Fail";
+    }
+};
+
+class StudentManagementSystem {
+private:
+    vector<Student> students;
+
+public:
+    // Add Student
+    void addStudent() {
+        int id, age;
+        string name;
+        float marks;
+
+        cout << "\nEnter Student ID: ";
+        cin >> id;
+        cin.ignore();
+
+        cout << "Enter Student Name: ";
+        getline(cin, name);
+
+        cout << "Enter Student Age: ";
+        cin >> age;
+
+        cout << "Enter Student Marks: ";
+        cin >> marks;
+
+        Student s(id, name, age, marks);
+        students.push_back(s);
+
+        cout << "\nStudent added successfully!\n";
+    }
+
+    // Display All Students
+    void displayAllStudents() const {
+        if (students.empty()) {
+            cout << "\nNo student records found.\n";
+            return;
+        }
+
+        cout << "\n---------------- STUDENT RECORDS ----------------\n";
+        cout << left << setw(10) << "ID"
+             << setw(20) << "Name"
+             << setw(10) << "Age"
+             << setw(10) << "Marks"
+             << setw(10) << "Grade" << endl;
+
+        cout << "-------------------------------------------------------------\n";
+
+        for (const auto &student : students) {
+            student.displayData();
+        }
+    }
+
+    // Search Student by ID
+    void searchStudent() const {
+        int searchId;
+        cout << "\nEnter Student ID to search: ";
+        cin >> searchId;
+
+        bool found = false;
+        for (const auto &student : students) {
+            if (student.getId() == searchId) {
+                cout << "\nStudent Found:\n";
+                cout << left << setw(10) << "ID"
+                     << setw(20) << "Name"
+                     << setw(10) << "Age"
+                     << setw(10) << "Marks"
+                     << setw(10) << "Grade" << endl;
+                student.displayData();
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            cout << "\nStudent with ID " << searchId << " not found.\n";
+        }
+    }
+};
+
+int main() {
+    StudentManagementSystem sms;
+    int choice;
+
+    do {
+        cout << "\n========== STUDENT MANAGEMENT SYSTEM ==========\n";
+        cout << "1. Add Student\n";
+        cout << "2. Display All Students\n";
+        cout << "3. Search Student by ID\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                sms.addStudent();
+                break;
+            case 2:
+                sms.displayAllStudents();
+                break;
+            case 3:
+                sms.searchStudent();
+                break;
+            case 4:
+                cout << "\nExiting program... Thank you!\n";
+                break;
+            default:
+                cout << "\nInvalid choice! Please try again.\n";
+        }
+    } while (choice != 4);
+
+    return 0;
+}
